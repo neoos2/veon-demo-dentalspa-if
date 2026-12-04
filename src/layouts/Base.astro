@@ -1,0 +1,40 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import "../styles/site.css";
+import mainJs from "../scripts/main.js?raw";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} data-rec="SE-R005" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" data-rec="SE-R004" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="img/og-home.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#3c322a" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="preload" href="fonts/piazzolla-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <style is:global>html { overflow-x: clip; } body { overflow-x: clip; }</style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script is:inline set:html={mainJs}></script>
+  </body>
+</html>

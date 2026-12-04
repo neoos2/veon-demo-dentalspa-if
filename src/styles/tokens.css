@@ -1,0 +1,62 @@
+/* Hallmark · shape: price-led single scroll, 12-col asymmetric (7+4 hero, 4+8 sticky price list) · genre: editorial · theme: custom · job: book · idea: "Спокій замість вмовлянь: ціна, план і лікар відомі ще до крісла — головне зображення сторінки складається зі справжніх чисел клініки" · vibe: "calm, exact, warm coffee, numbers first"
+ * paper: #f1ebe3 · accent: #ccac7f (on coffee only; #7a5638 on light) · display: Piazzolla · body: Fixel Text · hero: coffee field, H1 left in 7 columns with address and hours, entry price «400 грн» at 112px with the call button and number on the right, reception panorama strip underneath that runs into the next section · nav: sticky bar, coffee over the hero then solid beige with a 1px line; 5 anchors, phone as text, call button, EN as FutureLink; mobile: phone icon with label + full-screen coffee menu + bottom bar «Зателефонувати / Маршрут» · footer: coffee, 3 columns (brand and licence / 12 directions / contacts and hours) · imagery: client photos · signature: the clinic's real numbers set large in sand on coffee and cinnamon on beige — 400 грн, prices per task, years of each doctor, «пл. Ринок, 5»
+ * axes: light-and-coffee/serif/warm-neutral · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R (only one interior photo of good quality), the numbers carry the page and the photos are used only where they state a fact */
+/* Hallmark · waive 42 · the footer is 3 columns (brand and licence, the 12 directions as one list in two sub-columns, contacts and hours) as named in the stamp and concept.md · the checker counts the two sub-columns of one list as separate link columns */
+/* Hallmark · answer F4 · btn--dark lives only on coffee sections and btn--light only on beige ones, never both on one surface · concept.md defines one primary action drawn in the two brand surfaces (sand on coffee, coffee on beige) */
+/* Hallmark · waive 44c · #hero is the text block only (ends ~511px at 1440); the reception panorama follows directly in .hero-pano and fills the rest of the first screen (see the 1440x900 fold shot) · inside #hero it pushed the hero past 1080px at 1920 (44d FAIL), and the concept wants the strip to run on into the next section */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): filled from design/concept.md. */
+/* Client design tokens: ONLY from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles (concept §5 Look) */
+  --color-bg: #f1ebe3;            /* beige: light sections, text on coffee */
+  --color-surface: #fbf8f4;       /* porcelain: form, review */
+  --color-text: #2b231d;          /* dark coffee ink */
+  --color-muted: #65564a;         /* secondary text on light */
+  --color-coffee: #3c322a;        /* dark sections, primary button on light */
+  --color-sand: #ccac7f;          /* accent ONLY on coffee */
+  --color-cinnamon: #7a5638;      /* accent text, links, focus on light */
+  --color-on-dark: #f1ebe3;
+  --color-on-dark-muted: #c8baa9;
+  --color-border: #8c7a6b;        /* field borders, lines */
+  --color-danger: #9e3a2c;
+  --color-accent: var(--color-cinnamon); /* focus ring on light (global.css) */
+
+  /* type */
+  --font-display: "Piazzolla", "Georgia", serif;
+  --font-body: "Fixel Text", "Segoe UI", system-ui, sans-serif;
+  --fs-small: 0.875rem;                                           /* 14 */
+  --fs-body: clamp(1rem, 0.9768rem + 0.0952vw, 1.0625rem);        /* 16 → 17 */
+  --fs-lead: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);      /* 18 → 20 */
+  --fs-h3: clamp(1.5rem, 1.4071rem + 0.381vw, 1.75rem);           /* 24 → 28 */
+  --fs-h2: clamp(1.875rem, 1.55rem + 1.3333vw, 2.75rem);          /* 30 → 44 */
+  --fs-h1: clamp(2.125rem, 1.4286rem + 2.8571vw, 4rem);           /* 34 → 64 */
+  --fs-price: clamp(2.25rem, 1.7857rem + 1.9048vw, 3.5rem);       /* 36 → 56 */
+  --fs-display: clamp(3.5rem, 2.2rem + 5.3333vw, 7rem);           /* 56 → 112 */
+  --fs-address: clamp(3rem, 1.8857rem + 4.5714vw, 6rem);          /* 48 → 96 */
+  --fs-number: clamp(3rem, 2.2rem + 3.2vw, 5.5rem);               /* first-visit prices */
+  --fs-quote: clamp(1.5rem, 1.1286rem + 1.5238vw, 2.125rem);      /* 24 → 34 */
+  --lh-body: 1.55;
+  --lh-head: 1.1;
+
+  /* space: 4/8 scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section-y: clamp(72px, 51.4px + 5.2381vw, 128px);
+  --section-y-dense: clamp(56px, 41.1px + 3.8095vw, 96px);
+  --gutter: clamp(20px, 4.3px + 4.1vw, 64px);
+  --gap: clamp(16px, 13px + 0.762vw, 24px);
+  --space: var(--gutter);
+  --container: 1280px;
+  --measure: 68ch;
+
+  /* shape and motion */
+  --radius: 4px;
+  --header-h: 72px;
+  --btn-h: 52px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 450ms;
+  --dur-fast: 200ms;
+}
+@media (max-width: 899px) {
+  :root { --header-h: 64px; }
+}

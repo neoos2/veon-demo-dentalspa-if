@@ -1,0 +1,7 @@
+---
+// Primary action: a real call to the clinic. tone="dark" on coffee (sand button), "light" on beige (coffee button).
+import { mainPhone } from "../data/clinic";
+interface Props { label?: string; tone?: "dark" | "light"; class?: string; rec?: string; }
+const { label = "Зателефонувати", tone = "light", class: cls, rec } = Astro.props;
+---
+<a class:list={["btn", `btn--${tone}`, cls]} href={mainPhone.href} data-rec={rec}><span class="btn__text">{label}</span></a>

@@ -1,0 +1,43 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import PhoneLink from "./PhoneLink.astro";
+import Phones from "./Phones.astro";
+import { nav, mainPhone, address, hours, SOON } from "../data/clinic";
+---
+<header class="site-header" data-header data-rec="UX-R1">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Dental Spa clinic — на початок сторінки">
+      <img src="img/logo.webp" alt="Dental Spa clinic" width="140" height="76" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <PhoneLink href={mainPhone.href} label={mainPhone.label} class="site-header__tel" />
+      <a class="btn btn--dark btn--small site-header__cta" href={mainPhone.href}><span class="btn__text">Записатися</span></a>
+      <FutureLink note={SOON} class="site-header__lang"><span lang="en">EN</span></FutureLink>
+      <a class="site-header__call" href={mainPhone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <Icon name="menu" /><span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="menu__top container">
+      <a class="site-header__logo" href="#top" data-menu-link aria-label="Dental Spa clinic — на початок сторінки"><img src="img/logo.webp" alt="Dental Spa clinic" width="140" height="76" /></a>
+      <button class="site-header__burger" type="button" data-menu-close><Icon name="close" /><span class="visually-hidden">Закрити меню</span></button>
+    </div>
+    <div class="menu__body container">
+      <nav aria-label="Розділи сторінки (меню)">
+        <ul class="menu__links">
+          {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <Phones class="menu__phones" />
+      <p class="menu__meta">{address.street}, {address.city}<br />{hours.days} {hours.time}</p>
+    </div>
+  </div>
+</header>

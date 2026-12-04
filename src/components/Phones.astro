@@ -1,0 +1,10 @@
+---
+// Both clinic numbers, each its own link, with a visible separator between them.
+import PhoneLink from "./PhoneLink.astro";
+import { phones } from "../data/clinic";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<p class:list={["phones", cls]}>
+  <PhoneLink href={phones[0].href} label={phones[0].label} /><span class="phones__sep" aria-hidden="true">/</span><PhoneLink href={phones[1].href} label={phones[1].label} />
+</p>

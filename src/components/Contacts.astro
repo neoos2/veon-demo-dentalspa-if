@@ -1,0 +1,51 @@
+---
+import Section from "./Section.astro";
+import PhoneLink from "./PhoneLink.astro";
+import Icon from "./Icon.astro";
+import { phones, mainPhone, email, address, hours, mapUrl, socials, groups } from "../data/clinic";
+---
+<Section id="kontakty" class="contacts">
+  <div class="container contacts__grid">
+    <div class="contacts__info">
+      <h2>Контакти і як дістатися</h2>
+      <p class="contacts__address">{address.street}</p>
+      <p class="contacts__city">{address.city}, історичний центр</p>
+      <a class="contacts__route" href={mapUrl} target="_blank" rel="noopener" data-rec="UX-R3"><Icon name="route" /><span>Прокласти маршрут</span></a>
+      <dl class="contacts__list">
+        <div>
+          <dt>Телефони</dt>
+          <dd class="contacts__phones">
+            <PhoneLink href={phones[0].href} label={phones[0].label} /><span class="phones__sep" aria-hidden="true">/</span><PhoneLink href={phones[1].href} label={phones[1].label} />
+          </dd>
+        </div>
+        <div><dt>Графік</dt><dd>{hours.days} {hours.time}</dd></div>
+        <div><dt>Пошта</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+        <div>
+          <dt>Соцмережі</dt>
+          <dd><ul class="socials">{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}</ul></dd>
+        </div>
+      </dl>
+    </div>
+    <form class="request" aria-labelledby="request-title" data-rec="UX-R4,GA-R001,MA-R003" data-demo-form novalidate>
+      <h3 id="request-title">Заявка на консультацію</h3>
+      <div class="field">
+        <label for="f-name">Ім'я</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" required />
+      </div>
+      <div class="field">
+        <label for="f-topic">Напрям <span class="field__opt">(необов'язково)</span></label>
+        <select id="f-topic" name="topic">
+          <option value="">Ще не знаю</option>
+          {groups.map((g) => <option>{g.title}</option>)}
+        </select>
+      </div>
+      <button class="btn btn--light btn--disabled" type="submit" disabled aria-disabled="true" aria-describedby="request-note"><span class="btn__text">Надіслати заявку</span></button>
+      <p class="request__note" id="request-note">Онлайн-заявка з'явиться в повній версії сайту.</p>
+      <p class="request__now">Записатися зараз: <PhoneLink href={mainPhone.href} label={mainPhone.label} /></p>
+    </form>
+  </div>
+</Section>

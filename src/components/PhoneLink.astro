@@ -1,0 +1,6 @@
+---
+// A phone number as a tel: link, never wraps between digits.
+interface Props { href: string; label: string; class?: string; rec?: string; }
+const { href, label, class: cls, rec } = Astro.props;
+---
+<a class:list={["tel", cls]} href={href} data-rec={rec}>{label}</a>

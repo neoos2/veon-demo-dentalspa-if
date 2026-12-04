@@ -1,0 +1,20 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { articles, SOON } from "../data/clinic";
+---
+<Section id="statti" class="articles">
+  <div class="container articles__grid">
+    <h2>Лікарі пояснюють</h2>
+    <ol class="articles__list">
+      {articles.map((a) => (
+        <li class="article">
+          <p class="article__topic">{a.topic}</p>
+          <h3 class="article__title"><FutureLink note={SOON}>{a.title}</FutureLink></h3>
+          <p class="article__author">{a.author}, {a.role}</p>
+        </li>
+      ))}
+    </ol>
+    <FutureLink note={SOON} class="articles__all">Усі статті</FutureLink>
+  </div>
+</Section>

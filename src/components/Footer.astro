@@ -1,0 +1,41 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PhoneLink from "./PhoneLink.astro";
+import { phones, email, address, hours, mapUrl, socials, directions, legalName, licence, SOON } from "../data/clinic";
+const year = 2026;
+---
+<footer class="site-footer" data-rec="UX-R10,SM-R011">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="#top" aria-label="Dental Spa clinic — на початок сторінки"><img src="img/logo.webp" alt="Dental Spa clinic" width="140" height="76" /></a>
+      <p>{legalName}</p>
+      <p class="site-footer__muted">Працює за {licence}.</p>
+    </div>
+    <nav class="site-footer__dirs" aria-label="Напрями лікування">
+      <h2 class="site-footer__head">Напрями</h2>
+      <ul>
+        {directions.map((d) => <li><FutureLink note={SOON}>{d}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__contacts">
+      <h2 class="site-footer__head">Контакти</h2>
+      <ul class="site-footer__list">
+        <li><PhoneLink href={phones[0].href} label={phones[0].label} /></li>
+        <li><PhoneLink href={phones[1].href} label={phones[1].label} /></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={mapUrl} target="_blank" rel="noopener">{address.street}, {address.city}</a></li>
+        <li>{hours.days} {hours.time}</li>
+      </ul>
+      <ul class="socials socials--footer">
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p class="site-footer__muted">© {year} Dental Spa clinic</p>
+    <ul class="site-footer__legal">
+      <li><FutureLink note={SOON}>Публічний договір</FutureLink></li>
+      <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,39 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { groups, SOON } from "../data/clinic";
+---
+<Section id="napriamky" class="prices" rec="UX-R5,GA-R003">
+  <div class="container prices__grid">
+    <div class="prices__aside">
+      <h2>Напрями і ціни</h2>
+      <p class="prices__lead">Ціни з прайсу клініки, згруповані за тим, з чим ви приходите.</p>
+      <p class="prices__note">Ціни в євро — за курсом НБУ в день розрахунку, оплата в гривні.</p>
+      <CallButton tone="light" label="Записатися на консультацію" class="prices__cta" />
+      <FutureLink note={SOON} class="prices__all">Повний прайс</FutureLink>
+    </div>
+    <div class="prices__groups" data-accordion>
+      {groups.map((g) => (
+        <details class:list={["group", { "group--key": g.key }]} open data-group>
+          <summary class="group__head">
+            <h3 class="group__title">{g.title}</h3>
+            <span class="group__from">{g.from}</span>
+            <span class="group__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="group__body">
+            <ul class:list={["group__prices", `group__prices--${g.prices.length}`]}>
+              {g.prices.map((p, i) => (
+                <li class="price">
+                  <span class="price__value" data-reveal style={`--reveal-delay:${i * 60}ms`}><span class="price__num">{p.value}</span>&nbsp;<span class="price__unit">{p.unit}</span></span>
+                  <span class="price__what">{p.what}</span>
+                </li>
+              ))}
+            </ul>
+            <CallButton tone="light" label="Зателефонувати" class="group__cta" />
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>

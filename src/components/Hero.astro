@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import PhoneLink from "./PhoneLink.astro";
+import Icon from "./Icon.astro";
+import { mainPhone, address, hours } from "../data/clinic";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+---
+<Section id="hero" class="hero" rec="UX-R2,GA-R002,MA-R005">
+  <div class="container hero__grid">
+    <h1 class="hero__title">{h1}</h1>
+    <div class="hero__offer">
+      <p class="hero__lead"><span class="hero__price"><span class="hero__num">400</span> <span class="hero__unit">грн</span></span> <span class="hero__caption">Первинна консультація: огляд і рекомендації</span></p>
+      <div class="hero__actions">
+        <CallButton tone="dark" />
+        <PhoneLink href={mainPhone.href} label={mainPhone.label} class="hero__tel" />
+      </div>
+      <a class="hero__more" href="#napriamky"><span>Напрями і ціни</span><Icon name="down" /></a>
+    </div>
+    <dl class="hero__facts">
+      <div><dt>Адреса</dt><dd>{address.street}, історичний центр</dd></div>
+      <div><dt>Графік</dt><dd>{hours.days} {hours.time}</dd></div>
+    </dl>
+  </div>
+</Section>
+<div class="hero-pano">
+  <div class="container">
+    <figure class="pano" data-reveal data-pano>
+      <picture>
+        <source type="image/avif" srcset="img/reception-640.avif 640w, img/reception-1024.avif 1024w" sizes="(min-width: 1408px) 845px, (min-width: 900px) 66vw, 100vw" />
+        <img src="img/reception-1024.webp" srcset="img/reception-640.webp 640w, img/reception-1024.webp 1024w" sizes="(min-width: 1408px) 845px, (min-width: 900px) 66vw, 100vw" width="1024" height="400" alt="Рецепція Dental Spa clinic: кам'яна стіна із золотими літерами Dental Spa" fetchpriority="high" decoding="async" />
+      </picture>
+      <figcaption class="pano__cap">Рецепція клініки на площі Ринок, 5</figcaption>
+    </figure>
+  </div>
+</div>

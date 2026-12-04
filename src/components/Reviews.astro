@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import { reviews } from "../data/clinic";
+---
+<Section id="vidhuky" class="reviews" rec="UX-R8,GA-R005,MA-R007,SM-R013">
+  <div class="container reviews__grid">
+    <div class="reviews__head">
+      <h2>Відгуки пацієнтів</h2>
+      <p class="reviews__source">Відгуки пацієнтів, опубліковані на сайті клініки.</p>
+      <div class="reviews__switch" role="group" aria-label="Обрати відгук" data-review-switch hidden>
+        {reviews.map((r, i) => (
+          <button type="button" class="reviews__btn" aria-pressed={i === 0 ? "true" : "false"} aria-controls={`review-${i}`} data-review-btn={i} data-v={String(i + 1)}>
+            <span class="reviews__who">{r.name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="reviews__stage" aria-live="polite">
+      {reviews.map((r, i) => (
+        <figure class:list={["review", { "is-active": i === 0 }]} id={`review-${i}`} data-review={i}>
+          <blockquote>
+            {r.text.map((t) => <p>{t}</p>)}
+          </blockquote>
+          <figcaption>{r.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</Section>

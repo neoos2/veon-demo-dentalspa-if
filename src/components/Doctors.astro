@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { founder, doctors, licence, SOON } from "../data/clinic";
+---
+<Section id="likari" class="doctors" rec="UX-R7">
+  <div class="container">
+    <h2>Лікарі</h2>
+    <div class="doctors__grid">
+      <article class="founder">
+        <picture class="founder__photo">
+          <source type="image/avif" srcset="img/suhorebra-400.avif 400w, img/suhorebra-720.avif 720w" sizes="(min-width: 900px) 360px, 60vw" />
+          <img src="img/suhorebra-720.webp" srcset="img/suhorebra-400.webp 400w, img/suhorebra-720.webp 720w" sizes="(min-width: 900px) 360px, 60vw" width="720" height="900" alt="Людмила Сухоребра, головний лікар і засновниця Dental Spa clinic" decoding="async" />
+        </picture>
+        <div class="founder__text">
+          <p class="years"><span class="years__num" data-reveal>{founder.years}</span> <span class="years__unit">{founder.unit}</span></p>
+          <h3>{founder.name}</h3>
+          <p class="doctor__role">{founder.role}</p>
+          <img class="founder__sign" src="img/signature.webp" width="300" height="75" alt="Підпис Людмили Сухоребри" decoding="async" />
+        </div>
+      </article>
+      <ul class="team">
+        {doctors.map((d, i) => (
+          <li class="doctor">
+            <p class="years"><span class="years__num" data-reveal style={`--reveal-delay:${i * 60}ms`}>{d.years}</span> <span class="years__unit">{d.unit}</span></p>
+            <h3>{d.name}</h3>
+            <p class="doctor__role">{d.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="doctors__foot">
+      <p class="doctors__licence" data-rec="UX-R14">Dental Spa clinic працює за {licence}.</p>
+      <FutureLink note={SOON}>Усі лікарі</FutureLink>
+    </div>
+  </div>
+</Section>

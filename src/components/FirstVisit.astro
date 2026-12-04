@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import { equipment } from "../data/clinic";
+---
+<Section id="diahnostyka" class="visit" rec="UX-R6,SM-R012">
+  <div class="container">
+    <h2 class="visit__title">Перший візит і діагностика</h2>
+    <p class="visit__lead">Почати можна з огляду і рекомендацій або одразу з КТ і плану лікування.</p>
+    <div class="visit__options">
+      <article class="option option--narrow">
+        <h3>Первинна консультація</h3>
+        <p class="option__price" data-reveal><span class="option__num">400</span>&nbsp;<span>грн</span></p>
+        <p>Огляд і рекомендації.</p>
+      </article>
+      <article class="option option--wide">
+        <h3>Комплексна консультація</h3>
+        <p class="option__price" data-reveal style="--reveal-delay:60ms"><span class="option__num">1700</span>&nbsp;<span>грн</span></p>
+        <ul class="option__list">
+          <li>Огляд</li>
+          <li>КТ усіх зубів з описом</li>
+          <li>План лікування</li>
+        </ul>
+      </article>
+    </div>
+    <p class="visit__ct">Комп'ютерна томографія окремо: <strong>1200&nbsp;грн</strong></p>
+    <div class="visit__kit">
+      <figure class="visit__photo">
+        <picture>
+          <source type="image/avif" srcset="img/ct-room-480.avif 480w, img/ct-room-800.avif 800w" sizes="(min-width: 900px) 400px, 100vw" />
+          <img src="img/ct-room-800.webp" srcset="img/ct-room-480.webp 480w, img/ct-room-800.webp 800w" sizes="(min-width: 900px) 400px, 100vw" width="800" height="1000" alt="Лікарка Dental Spa clinic переглядає знімки КТ щелепи на моніторі" decoding="async" />
+        </picture>
+      </figure>
+      <div class="visit__equipment">
+        <h3>Чим працюють лікарі</h3>
+        <ul class="equipment">
+          {equipment.map((e) => <li>{e}</li>)}
+        </ul>
+        <CallButton tone="dark" label="Записатися на консультацію" />
+      </div>
+    </div>
+  </div>
+</Section>

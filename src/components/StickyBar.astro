@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { mainPhone, mapUrl } from "../data/clinic";
+---
+<div class="callbar" data-callbar data-rec="UX-R1">
+  <a class="callbar__call" href={mainPhone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+  <a class="callbar__route" href={mapUrl} target="_blank" rel="noopener"><Icon name="route" /><span>Маршрут</span></a>
+</div>

@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Prices from "../components/Prices.astro";
+import FirstVisit from "../components/FirstVisit.astro";
+import Doctors from "../components/Doctors.astro";
+import Reviews from "../components/Reviews.astro";
+import Articles from "../components/Articles.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
+import { phones, email, socials } from "../data/clinic";
+
+// design/concept.md → veon-concept
+const h1 = "Естетична стоматологія в центрі Івано-Франківська, де ціну і план лікування ви знаєте наперед";
+const title = "Стоматологія в Івано-Франківську, пл. Ринок 5 | Dental Spa";
+const description = "Естетична стоматологія в центрі Івано-Франківська: відкриті ціни, консультація від 400 грн, КТ і план лікування. Пн–Пт 10:00–19:00. +38 099 109 59 08";
+
+// SE-R003: JSON-LD Dentist — facts from veon/client.json only
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: "Dental Spa clinic",
+  image: "img/og-home.jpg",
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  email,
+  address: { "@type": "PostalAddress", streetAddress: "пл. Ринок, 5", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+  geo: { "@type": "GeoCoordinates", latitude: 48.9233, longitude: 24.7107 },
+  openingHours: "Mo-Fr 10:00-19:00",
+  hasMap: "https://maps.app.goo.gl/SvPnH6jyPSAi9kEeA",
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description} canonical="https://dentalspa.if.ua/">
+  <script slot="head" type="application/ld+json" is:inline data-rec="SE-R003" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Prices />
+  <FirstVisit />
+  <Doctors />
+  <Reviews />
+  <Articles />
+  <Contacts />
+  <Footer slot="footer" />
+  <StickyBar slot="footer" />
+</Base>
